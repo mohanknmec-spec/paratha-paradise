@@ -1,0 +1,137 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order delicious 100% vegetarian parathas and combos from Paratha Paradise cloud kitchen. Fresh, hot, and delivered fast in your area!">
+    <title>Paratha Paradise | 100% Vegetarian Parathas & Combos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="https://www.shutterstock.com/image-vector/aloo-paratha-indian-potato-stuffed-260nw-1660765774.jpg" type="image/jpeg">
+    <!-- QR Code Library (client-side, free) -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <h1>Paratha Paradise</h1>
+            <p>100% Pure Vegetarian | Fresh & Hot Parathas Delivered</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2>Craving Hot Parathas?</h2>
+            <p>Made fresh with love • Pure Veg • Fast Delivery in 30 mins</p>
+        </section>
+
+        <!-- Combo Offers -->
+        <section class="section">
+            <h2 class="section-title">Combo Offers</h2>
+            <div class="menu-grid" id="combos"></div>
+        </section>
+
+        <!-- Single Parathas -->
+        <section class="section">
+            <h2 class="section-title">Single Parathas</h2>
+            <div class="menu-grid" id="singles"></div>
+        </section>
+
+        <!-- Contact & Delivery Info -->
+        <section class="info-section">
+            <h2 class="section-title">Contact & Delivery</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📍 Delivery Area</h3>
+                    <p>Serving entire Mumbai (All Pin Codes)</p>
+                </div>
+                <div class="info-card">
+                    <h3>📞 Contact Us</h3>
+                    <p>Phone: +91 98765 43210<br>WhatsApp: +91 98765 43210</p>
+                </div>
+                <div class="info-card">
+                    <h3>🕙 Timings</h3>
+                    <p>Breakfast: 8 AM - 12 PM<br>Dinner: 7 PM - 11 PM<br>Open Daily</p>
+                </div>
+                <div class="info-card">
+                    <h3>💳 Payment</h3>
+                    <p>UPI, Cash on Delivery</p>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:20px; font-size:1.1rem;">
+                <strong>UPI ID:</strong> parathaparadise@upi
+            </p>
+        </section>
+    </main>
+
+    <!-- Cart Button (Sticky Bottom) -->
+    <div class="cart-button" id="cartButton">
+        <span id="cartCount">0</span>
+        <span>View Cart • ₹<span id="cartTotal">0</span></span>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <span class="close" id="closeCart">×</span>
+            <h2>Your Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>Total: ₹<span id="modalTotal">0</span></strong>
+            </div>
+            <button class="btn-primary" id="checkoutBtn" disabled>Proceed to Checkout</button>
+            <button class="btn-secondary" id="clearCart">Clear Cart</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <span class="close" id="closeCheckout">×</span>
+            <h2>Order Summary</h2>
+            <div id="orderItems"></div>
+            <div class="cart-total">
+                <strong>Total Amount: ₹<span id="orderTotal">0</span></strong>
+            </div>
+            <div class="order-id">Order ID: <span id="orderIdDisplay"></span></div>
+            <button class="btn-primary" id="confirmOrder">Confirm & Pay via UPI</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content payment-content">
+            <span class="close" id="closePayment">×</span>
+            <h2>Scan & Pay</h2>
+            <p>Order ID: <strong id="paymentOrderId"></strong></p>
+            <p>Amount: ₹<strong id="paymentAmount"></strong></p>
+            <p>UPI ID: parathaparadise@upi</p>
+            <div id="qrcode"></div>
+            <p class="note">After payment, your order will be confirmed and ready in 30 minutes.</p>
+            <button class="btn-primary" id="orderConfirmed">I Have Paid</button>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content">
+            <h2>Order Confirmed! 🎉</h2>
+            <p>Order ID: <strong id="confirmOrderId"></strong></p>
+            <p>Thank you! Your hot parathas are being prepared.</p>
+            <p>Estimated preparation time: <strong>30 minutes</strong></p>
+            <div class="timer">Time left: <span id="timerDisplay">30:00</span></div>
+            <button class="btn-primary" id="newOrder">Place New Order</button>
+        </div>
+    </div>
+
+    <!-- Website QR (Scanner Friendly - Larger) -->
+    <div class="website-qr">
+        <p>Scan to Open Menu & Order</p>
+        <div id="websiteQR"></div>
+        <p style="font-size:0.9rem; margin-top:10px;">Direct link: Share with friends!</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
